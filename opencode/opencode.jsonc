@@ -11,12 +11,12 @@
       },
       "models": {
         "gemma4-26b": {
-          "name": "Gemma 4 26B (fast)",
-          "limit": { "context": 32768, "output": 8192 }
+          "name": "Gemma 4 26B (64tps 16k)",
+          "limit": { "context": 16384, "output": 4096 }
         },
         "qwen3.6-35b": {
-          "name": "Qwen 3.6 35B (fast)",
-          "limit": { "context": 32768, "output": 8192 }
+          "name": "Qwen 3.6 35B (62tps 130k)",
+          "limit": { "context": 131072, "output": 16384 }
         },
         "muse-glimmer-30b": {
           "name": "Muse Glimmer 30B (slow)",
@@ -24,5 +24,38 @@
         }
       }
     }
+  },
+
+  "mcp": {
+    "lightcraft": {
+      "type": "local",
+      "command": ["lightcraft-cli", "mcp"]
+    }
+  },
+
+  "plugin": ["billion-context"],
+
+  "compaction": { "auto": false },
+
+  "permission": {
+  "*": "ask",
+  "read": { "*": "allow", "*.env": "deny", "*.env.*": "deny" },
+  "glob": "allow",
+  "grep": "allow",
+  "edit": "allow",
+  "external_directory": "ask",
+  "bash": {
+    "*": "ask",
+    "ls *": "allow",
+    "cat *": "allow",
+    "grep *": "allow",
+    "git status*": "allow",
+    "git diff*": "allow",
+    "git log*": "allow",
+    "rm *": "ask",
+    "rmdir *": "ask",
+    "git clean*": "ask",
+    "git reset --hard*": "ask"
   }
+}
 }
