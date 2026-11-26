@@ -30,6 +30,11 @@
     "lightcraft": {
       "type": "local",
       "command": ["lightcraft-cli", "mcp"]
+    },
+    "searxng": {
+      "type": "local",
+      "command": ["npx", "-y", "mcp-searxng"],
+      "environment": { "SEARXNG_URL": "http://10.44.30.253:8888" }
     }
   },
 
@@ -38,24 +43,36 @@
   "compaction": { "auto": false },
 
   "permission": {
-  "*": "ask",
-  "read": { "*": "allow", "*.env": "deny", "*.env.*": "deny" },
-  "glob": "allow",
-  "grep": "allow",
-  "edit": "allow",
-  "external_directory": "ask",
-  "bash": {
     "*": "ask",
-    "ls *": "allow",
-    "cat *": "allow",
-    "grep *": "allow",
-    "git status*": "allow",
-    "git diff*": "allow",
-    "git log*": "allow",
-    "rm *": "ask",
-    "rmdir *": "ask",
-    "git clean*": "ask",
-    "git reset --hard*": "ask"
+    "read": { "*": "allow", "*.env": "deny", "*.env.*": "deny" },
+    "glob": "allow",
+    "grep": "allow",
+    "edit": "allow",
+    "webfetch": "allow",
+    "searxng_*": "allow",
+    "external_directory": "ask",
+    "bash": {
+      "*": "ask",
+  
+      // read-only / harmless
+      "ls*": "allow", "pwd": "allow", "cd *": "allow", "tree*": "allow",
+      "cat *": "allow", "head *": "allow", "tail *": "allow", "wc *": "allow",
+      "file *": "allow", "stat *": "allow", "diff *": "allow",
+      "grep *": "allow", "rg *": "allow", "find *": "allow",
+      "echo *": "allow", "printf *": "allow",
+      "tr *": "allow", "sed *": "allow", "sort*": "allow", "uniq*": "allow", "cut *": "allow",
+      "basename *": "allow", "dirname *": "allow", "realpath *": "allow",
+      "which *": "allow", "date*": "allow", "uname*": "allow", "whoami": "allow",
+      "df*": "allow", "du *": "allow", "nvidia-smi*": "allow",
+      "git status*": "allow", "git diff*": "allow", "git log*": "allow",
+      "git show*": "allow", "git blame*": "allow", "git ls-files*": "allow",
+      "mkdir *": "allow", "touch *": "allow",
+  
+      // overrides: these come last so they win over the allows above
+      "sed -i*": "ask", "sed * -i*": "ask",
+      "find * -delete*": "ask", "find * -exec*": "ask",
+      "rm *": "ask", "rmdir *": "ask", "unlink *": "ask", "shred *": "ask",
+      "git clean*": "ask", "git reset --hard*": "ask"
+    }
   }
-}
 }
