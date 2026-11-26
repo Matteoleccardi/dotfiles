@@ -1,25 +1,38 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "model": "calcifer/qwen3.6-35b",
 
-  "provider": {
+  "providers": {
     "calcifer": {
-      "npm": "@ai-sdk/openai-compatible",
       "name": "calcifer (llama.cpp)",
-      "options": {
-        "baseURL": "http://10.44.30.253:11434/v1",
-        "apiKey": "none"
-      },
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "http://10.44.30.253:11434/v1" },
       "models": {
         "gemma4-26b": {
+          "modelID": "gemma4-26b",
           "name": "Gemma 4 26B (64tps 16k)",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
           "limit": { "context": 16384, "output": 4096 }
         },
         "qwen3.6-35b": {
+          "modelID": "qwen3.6-35b",
           "name": "Qwen 3.6 35B (62tps 130k)",
-          "limit": { "context": 131072, "output": 16384 }
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "limit": { "context": 131072, "output": 16384 },
+          "body": { "temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 0.0 },
+          "variants": [
+            { "id": "code",
+              "body": { "temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 0.0 } },
+            { "id": "formal",
+              "body": { "temperature": 0.7, "top_p": 0.9, "top_k": 20, "min_p": 0.0, "presence_penalty": 0.5 } },
+            { "id": "creative",
+              "body": { "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5 } }
+          ]
         },
         "muse-glimmer-30b": {
+          "modelID": "muse-glimmer-30b",
           "name": "Muse Glimmer 30B (slow)",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
           "limit": { "context": 16384, "output": 4096 }
         }
       }
@@ -27,52 +40,88 @@
   },
 
   "mcp": {
-    "lightcraft": {
-      "type": "local",
-      "command": ["lightcraft-cli", "mcp"]
-    },
-    "searxng": {
-      "type": "local",
-      "command": ["npx", "-y", "mcp-searxng"],
-      "environment": { "SEARXNG_URL": "http://10.44.30.253:8888" }
+    "servers": {
+      "lightcraft": {
+        "type": "local",
+        "command": ["lightcraft-cli", "mcp"]
+      },
+      "searxng": {
+        "type": "local",
+        "command": ["npx", "-y", "mcp-searxng"],
+        "environment": { "SEARXNG_URL": "http://10.44.30.253:8888" }
+      }
     }
   },
 
-  "plugin": ["billion-context"],
+  "plugins": ["billion-context"],
 
   "compaction": { "auto": false },
 
-  "permission": {
-    "*": "ask",
-    "read": { "*": "allow", "*.env": "deny", "*.env.*": "deny" },
-    "glob": "allow",
-    "grep": "allow",
-    "edit": "allow",
-    "webfetch": "allow",
-    "searxng_*": "allow",
-    "external_directory": "ask",
-    "bash": {
-      "*": "ask",
-  
-      // read-only / harmless
-      "ls*": "allow", "pwd": "allow", "cd *": "allow", "tree*": "allow",
-      "cat *": "allow", "head *": "allow", "tail *": "allow", "wc *": "allow",
-      "file *": "allow", "stat *": "allow", "diff *": "allow",
-      "grep *": "allow", "rg *": "allow", "find *": "allow",
-      "echo *": "allow", "printf *": "allow",
-      "tr *": "allow", "sed *": "allow", "sort*": "allow", "uniq*": "allow", "cut *": "allow",
-      "basename *": "allow", "dirname *": "allow", "realpath *": "allow",
-      "which *": "allow", "date*": "allow", "uname*": "allow", "whoami": "allow",
-      "df*": "allow", "du *": "allow", "nvidia-smi*": "allow",
-      "git status*": "allow", "git diff*": "allow", "git log*": "allow",
-      "git show*": "allow", "git blame*": "allow", "git ls-files*": "allow",
-      "mkdir *": "allow", "touch *": "allow",
-  
-      // overrides: these come last so they win over the allows above
-      "sed -i*": "ask", "sed * -i*": "ask",
-      "find * -delete*": "ask", "find * -exec*": "ask",
-      "rm *": "ask", "rmdir *": "ask", "unlink *": "ask", "shred *": "ask",
-      "git clean*": "ask", "git reset --hard*": "ask"
-    }
-  }
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "ask" },
+
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+    { "action": "glob", "resource": "*", "effect": "allow" },
+    { "action": "grep", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "*", "effect": "allow" },
+    { "action": "webfetch", "resource": "*", "effect": "allow" },
+    { "action": "searxng_*", "resource": "*", "effect": "allow" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+
+    { "action": "shell", "resource": "*", "effect": "ask" },
+
+    { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "pwd *", "effect": "allow" },
+    { "action": "shell", "resource": "cd *", "effect": "allow" },
+    { "action": "shell", "resource": "tree *", "effect": "allow" },
+    { "action": "shell", "resource": "cat *", "effect": "allow" },
+    { "action": "shell", "resource": "head *", "effect": "allow" },
+    { "action": "shell", "resource": "tail *", "effect": "allow" },
+    { "action": "shell", "resource": "wc *", "effect": "allow" },
+    { "action": "shell", "resource": "file *", "effect": "allow" },
+    { "action": "shell", "resource": "stat *", "effect": "allow" },
+    { "action": "shell", "resource": "diff *", "effect": "allow" },
+    { "action": "shell", "resource": "grep *", "effect": "allow" },
+    { "action": "shell", "resource": "rg *", "effect": "allow" },
+    { "action": "shell", "resource": "find *", "effect": "allow" },
+    { "action": "shell", "resource": "echo *", "effect": "allow" },
+    { "action": "shell", "resource": "printf *", "effect": "allow" },
+    { "action": "shell", "resource": "tr *", "effect": "allow" },
+    { "action": "shell", "resource": "sed *", "effect": "allow" },
+    { "action": "shell", "resource": "sort *", "effect": "allow" },
+    { "action": "shell", "resource": "uniq *", "effect": "allow" },
+    { "action": "shell", "resource": "cut *", "effect": "allow" },
+    { "action": "shell", "resource": "basename *", "effect": "allow" },
+    { "action": "shell", "resource": "dirname *", "effect": "allow" },
+    { "action": "shell", "resource": "realpath *", "effect": "allow" },
+    { "action": "shell", "resource": "which *", "effect": "allow" },
+    { "action": "shell", "resource": "date *", "effect": "allow" },
+    { "action": "shell", "resource": "uname *", "effect": "allow" },
+    { "action": "shell", "resource": "whoami *", "effect": "allow" },
+    { "action": "shell", "resource": "df *", "effect": "allow" },
+    { "action": "shell", "resource": "du *", "effect": "allow" },
+    { "action": "shell", "resource": "nvidia-smi *", "effect": "allow" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git show *", "effect": "allow" },
+    { "action": "shell", "resource": "git blame *", "effect": "allow" },
+    { "action": "shell", "resource": "git ls-files *", "effect": "allow" },
+    { "action": "shell", "resource": "mkdir *", "effect": "allow" },
+    { "action": "shell", "resource": "touch *", "effect": "allow" },
+
+    { "action": "shell", "resource": "sed -i*", "effect": "ask" },
+    { "action": "shell", "resource": "sed * -i*", "effect": "ask" },
+    { "action": "shell", "resource": "find * -delete*", "effect": "ask" },
+    { "action": "shell", "resource": "find * -exec*", "effect": "ask" },
+    { "action": "shell", "resource": "rm *", "effect": "ask" },
+    { "action": "shell", "resource": "rmdir *", "effect": "ask" },
+    { "action": "shell", "resource": "unlink *", "effect": "ask" },
+    { "action": "shell", "resource": "shred *", "effect": "ask" },
+    { "action": "shell", "resource": "git clean *", "effect": "ask" },
+    { "action": "shell", "resource": "git reset --hard*", "effect": "ask" }
+  ]
 }
