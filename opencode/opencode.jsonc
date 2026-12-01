@@ -36,6 +36,25 @@
           "limit": { "context": 16384, "output": 4096 }
         }
       }
+    },
+
+    "mainardi-srv": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "http://10.44.136.63:11434/v1" },
+      "models": {
+        "qwen3.8-27b": {
+          "modelID": "qwen3.8-27b",
+          "name": "Qwen3.8 27B (H100)",
+          "capabilities": { "input": ["text", "image"] },
+          "limit": { "context": 262144, "output": 32768 }
+        },
+        "inkling-2-mini": {
+          "modelID": "inkling-2-mini",
+          "name": "Inkling 2 Mini (H100)",
+          "capabilities": { "input": ["text", "image"] },
+          "limit": { "context": 786432, "output": 32768 }
+        }
+      }
     }
   },
 
