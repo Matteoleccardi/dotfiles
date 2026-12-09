@@ -13,6 +13,7 @@
           "modelID": "qwen4-35b-a3b",
           "name": "Qwen4 35B-A3B",
           "capabilities": {
+            "tools": true,
             "input": [
               "text",
               "image"
@@ -188,6 +189,7 @@
           "modelID": "qwen4-35b-a3b",
           "name": "Qwen4 35B-A3B",
           "capabilities": {
+            "tools": true,
             "input": [
               "text",
               "image"
