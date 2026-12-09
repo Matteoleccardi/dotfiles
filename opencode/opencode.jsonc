@@ -1,147 +1,559 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "calcifer/qwen3.6-35b",
-
   "providers": {
     "calcifer": {
       "name": "calcifer (llama.cpp)",
       "package": "@opencode/ai/providers/openai-compatible",
-      "settings": { "baseURL": "http://10.44.30.253:11434/v1" },
+      "settings": {
+        "baseURL": "http://10.44.30.253:11434/v1"
+      },
       "models": {
-        "gemma4-26b": {
-          "modelID": "gemma4-26b",
-          "name": "Gemma 4 26B (64tps 16k)",
-          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] },
-          "limit": { "context": 16384, "output": 4096 }
+        "qwen4-35b-a3b": {
+          "modelID": "qwen4-35b-a3b",
+          "name": "Qwen4 35B-A3B",
+          "capabilities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 32768
+          },
+          "variants": [
+            {
+              "id": "fast",
+              "body": {
+                "temperature": 0.7,
+                "top_p": 0.8,
+                "top_k": 20,
+                "min_p": 0.0,
+                "presence_penalty": 1.5,
+                "chat_template_kwargs": {
+                  "reasoning_effort": "off"
+                }
+              }
+            },
+            {
+              "id": "low",
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "low"
+                }
+              }
+            },
+            {
+              "id": "high",
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "high"
+                }
+              }
+            },
+            {
+              "id": "xhigh",
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "xhigh"
+                }
+              }
+            }
+          ]
         },
         "qwen3.6-35b": {
           "modelID": "qwen3.6-35b",
           "name": "Qwen 3.6 35B (62tps 130k)",
-          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] },
-          "limit": { "context": 131072, "output": 16384 },
-          "body": { "temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 0.0 },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          },
+          "body": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0.0,
+            "presence_penalty": 0.0
+          },
           "variants": [
-            { "id": "code",
-              "body": { "temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 0.0 } },
-            { "id": "formal",
-              "body": { "temperature": 0.7, "top_p": 0.9, "top_k": 20, "min_p": 0.0, "presence_penalty": 0.5 } },
-            { "id": "creative",
-              "body": { "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5 } }
+            {
+              "id": "code",
+              "body": {
+                "temperature": 0.6,
+                "top_p": 0.95,
+                "top_k": 20,
+                "min_p": 0.0,
+                "presence_penalty": 0.0
+              }
+            },
+            {
+              "id": "formal",
+              "body": {
+                "temperature": 0.7,
+                "top_p": 0.9,
+                "top_k": 20,
+                "min_p": 0.0,
+                "presence_penalty": 0.5
+              }
+            },
+            {
+              "id": "creative",
+              "body": {
+                "temperature": 1.0,
+                "top_p": 0.95,
+                "top_k": 20,
+                "min_p": 0.0,
+                "presence_penalty": 1.5
+              }
+            }
           ]
+        },
+        "gemma4-26b": {
+          "modelID": "gemma4-26b",
+          "name": "Gemma 4 26B (64tps 16k)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 16384,
+            "output": 4096
+          }
         },
         "muse-glimmer-30b": {
           "modelID": "muse-glimmer-30b",
           "name": "Muse Glimmer 30B (slow)",
-          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] },
-          "limit": { "context": 16384, "output": 4096 }
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 16384,
+            "output": 4096
+          }
         }
       }
     },
-
     "mainardi-srv": {
+      "name": "mainardi-srv (llama.cpp)",
       "package": "@opencode/ai/providers/openai-compatible",
-      "settings": { "baseURL": "http://10.44.136.63:11434/v1" },
+      "settings": {
+        "baseURL": "http://10.44.136.63:11434/v1"
+      },
       "models": {
-        "qwen3.8-27b": {
-          "modelID": "qwen3.8-27b",
-          "name": "Qwen3.8 27B (H100)",
-          "capabilities": { "input": ["text", "image"] },
-          "limit": { "context": 262144, "output": 32768 }
-        },
         "inkling-2-mini": {
           "modelID": "inkling-2-mini",
-          "name": "Inkling 2 Mini (H100)",
-          "capabilities": { "input": ["text", "image"] },
-          "limit": { "context": 786432, "output": 32768 }
+          "name": "Inkling 2 Mini",
+          "capabilities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 786432,
+            "output": 32768
+          }
+        },
+        "qwen4-35b-a3b": {
+          "modelID": "qwen4-35b-a3b",
+          "name": "Qwen4 35B-A3B",
+          "capabilities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          },
+          "variants": [
+            {
+              "id": "fast",
+              "body": {
+                "temperature": 0.7,
+                "top_p": 0.8,
+                "top_k": 20,
+                "min_p": 0.0,
+                "presence_penalty": 1.5,
+                "chat_template_kwargs": {
+                  "reasoning_effort": "off"
+                }
+              }
+            },
+            {
+              "id": "low",
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "low"
+                }
+              }
+            },
+            {
+              "id": "high",
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "high"
+                }
+              }
+            },
+            {
+              "id": "xhigh",
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "xhigh"
+                }
+              }
+            }
+          ]
+        },
+        "qwen3.8-27b": {
+          "modelID": "qwen3.8-27b",
+          "name": "Qwen3.8 27B",
+          "capabilities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
+        }
+      }
+    },
+    "nvidia": {
+      "models": {
+        "minimaxai/minimax-m3.1-flash": {
+          "limit": {
+            "context": 1048576,
+            "input": 983040,
+            "output": 65536
+          }
         }
       }
     }
   },
-
   "mcp": {
     "servers": {
       "lightcraft": {
         "type": "local",
-        "command": ["lightcraft-cli", "mcp"]
+        "command": [
+          "lightcraft-cli",
+          "mcp"
+        ]
       },
       "searxng": {
         "type": "local",
-        "command": ["npx", "-y", "mcp-searxng"],
-        "environment": { "SEARXNG_URL": "http://10.44.30.253:8888" }
+        "command": [
+          "npx",
+          "-y",
+          "mcp-searxng"
+        ],
+        "environment": {
+          "SEARXNG_URL": "http://10.44.30.253:8888"
+        }
       }
     }
   },
-
-  "plugins": ["billion-context"],
-
-  "compaction": { "auto": false },
-
+  "compaction": {
+    "auto": false
+  },
+  "plugins": [
+    "billion-context"
+  ],
   "permissions": [
-    { "action": "*", "resource": "*", "effect": "ask" },
-
-    { "action": "read", "resource": "*", "effect": "allow" },
-    { "action": "read", "resource": "*.env", "effect": "deny" },
-    { "action": "read", "resource": "*.env.*", "effect": "deny" },
-    { "action": "read", "resource": "*.env.example", "effect": "allow" },
-    { "action": "glob", "resource": "*", "effect": "allow" },
-    { "action": "grep", "resource": "*", "effect": "allow" },
-    { "action": "edit", "resource": "*", "effect": "allow" },
-    { "action": "webfetch", "resource": "*", "effect": "allow" },
-    { "action": "searxng_*", "resource": "*", "effect": "allow" },
-    { "action": "external_directory", "resource": "*", "effect": "ask" },
-
-    { "action": "shell", "resource": "*", "effect": "ask" },
-
-    { "action": "shell", "resource": "ls *", "effect": "allow" },
-    { "action": "shell", "resource": "pwd *", "effect": "allow" },
-    { "action": "shell", "resource": "cd *", "effect": "allow" },
-    { "action": "shell", "resource": "tree *", "effect": "allow" },
-    { "action": "shell", "resource": "cat *", "effect": "allow" },
-    { "action": "shell", "resource": "head *", "effect": "allow" },
-    { "action": "shell", "resource": "tail *", "effect": "allow" },
-    { "action": "shell", "resource": "wc *", "effect": "allow" },
-    { "action": "shell", "resource": "file *", "effect": "allow" },
-    { "action": "shell", "resource": "stat *", "effect": "allow" },
-    { "action": "shell", "resource": "diff *", "effect": "allow" },
-    { "action": "shell", "resource": "grep *", "effect": "allow" },
-    { "action": "shell", "resource": "rg *", "effect": "allow" },
-    { "action": "shell", "resource": "find *", "effect": "allow" },
-    { "action": "shell", "resource": "echo *", "effect": "allow" },
-    { "action": "shell", "resource": "printf *", "effect": "allow" },
-    { "action": "shell", "resource": "tr *", "effect": "allow" },
-    { "action": "shell", "resource": "sed *", "effect": "allow" },
-    { "action": "shell", "resource": "sort *", "effect": "allow" },
-    { "action": "shell", "resource": "uniq *", "effect": "allow" },
-    { "action": "shell", "resource": "cut *", "effect": "allow" },
-    { "action": "shell", "resource": "basename *", "effect": "allow" },
-    { "action": "shell", "resource": "dirname *", "effect": "allow" },
-    { "action": "shell", "resource": "realpath *", "effect": "allow" },
-    { "action": "shell", "resource": "which *", "effect": "allow" },
-    { "action": "shell", "resource": "date *", "effect": "allow" },
-    { "action": "shell", "resource": "uname *", "effect": "allow" },
-    { "action": "shell", "resource": "whoami *", "effect": "allow" },
-    { "action": "shell", "resource": "df *", "effect": "allow" },
-    { "action": "shell", "resource": "du *", "effect": "allow" },
-    { "action": "shell", "resource": "nvidia-smi *", "effect": "allow" },
-    { "action": "shell", "resource": "git status *", "effect": "allow" },
-    { "action": "shell", "resource": "git diff *", "effect": "allow" },
-    { "action": "shell", "resource": "git log *", "effect": "allow" },
-    { "action": "shell", "resource": "git show *", "effect": "allow" },
-    { "action": "shell", "resource": "git blame *", "effect": "allow" },
-    { "action": "shell", "resource": "git ls-files *", "effect": "allow" },
-    { "action": "shell", "resource": "mkdir *", "effect": "allow" },
-    { "action": "shell", "resource": "touch *", "effect": "allow" },
-
-    { "action": "shell", "resource": "sed -i*", "effect": "ask" },
-    { "action": "shell", "resource": "sed * -i*", "effect": "ask" },
-    { "action": "shell", "resource": "find * -delete*", "effect": "ask" },
-    { "action": "shell", "resource": "find * -exec*", "effect": "ask" },
-    { "action": "shell", "resource": "rm *", "effect": "ask" },
-    { "action": "shell", "resource": "rmdir *", "effect": "ask" },
-    { "action": "shell", "resource": "unlink *", "effect": "ask" },
-    { "action": "shell", "resource": "shred *", "effect": "ask" },
-    { "action": "shell", "resource": "git clean *", "effect": "ask" },
-    { "action": "shell", "resource": "git reset --hard*", "effect": "ask" }
+    {
+      "action": "*",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "read",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.example",
+      "effect": "allow"
+    },
+    {
+      "action": "glob",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "grep",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "webfetch",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "searxng_*",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "ls *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pwd *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cd *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "tree *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cat *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "head *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "tail *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "wc *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "file *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "stat *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "diff *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "grep *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "rg *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "find *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "echo *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "printf *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "tr *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "sed *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "sort *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "uniq *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cut *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "basename *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "dirname *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "realpath *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "which *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "date *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "uname *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "whoami *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "df *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "du *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "nvidia-smi *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git status *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git diff *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git log *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git show *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git blame *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git ls-files *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "mkdir *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "touch *",
+      "effect": "allow"
+    }
   ]
 }
-
