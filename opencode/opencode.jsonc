@@ -556,6 +556,166 @@
       "action": "shell",
       "resource": "touch *",
       "effect": "allow"
+    },
+    {
+      "action": "subagent",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bash tmp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bash ./tmp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bash ~/tmp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bash ~/.tmp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bash /tmp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bash /var/tmp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bash ~/temp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bash ~/.temp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bash /temp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "sh tmp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "sh ./tmp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "sh ~/tmp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "sh ~/.tmp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "sh /tmp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "sh /var/tmp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "sh ~/temp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "sh ~/.temp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "sh /temp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "conda run *",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "/tmp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "/var/tmp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/tmp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/.tmp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/temp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/.temp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "/temp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/.config/opencode",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/.config/opencode/*",
+      "effect": "allow"
+    },
+    {
+      "action": "question",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "websearch",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "execute",
+      "resource": "*",
+      "effect": "allow"
     }
   ]
 }
