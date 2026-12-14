@@ -280,7 +280,8 @@
         "command": [
           "lightcraft-cli",
           "mcp"
-        ]
+        ],
+        "codemode": false
       },
       "searxng": {
         "type": "local",
@@ -291,7 +292,8 @@
         ],
         "environment": {
           "SEARXNG_URL": "http://10.44.30.253:8888"
-        }
+        },
+        "codemode": false
       }
     }
   },
