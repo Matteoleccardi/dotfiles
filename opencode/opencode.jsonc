@@ -713,6 +713,11 @@
       "effect": "allow"
     },
     {
+      "action": "skill",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
       "action": "execute",
       "resource": "*",
       "effect": "allow"
